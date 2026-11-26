@@ -1,3 +1,5 @@
+from typing import ClassVar
+
 from django.contrib import admin
 from django.db import models
 from unfold.admin import ModelAdmin
@@ -62,7 +64,7 @@ class AlertAdmin(ModelAdmin):
             {"fields": ("id", "created_at", "updated_at")},
         ),
     )
-    formfield_overrides = {
+    formfield_overrides: ClassVar[dict] = {
         models.TextField: {
             "widget": WysiwygWidget(attrs={"style": "min-height: 18rem;"}),
         },

@@ -45,7 +45,7 @@ class User(AbstractUser):
     is_staff = models.BooleanField(default=True, editable=False)
 
     USERNAME_FIELD = "email"
-    REQUIRED_FIELDS = []
+    REQUIRED_FIELDS = ()
 
     objects = UserManager()
 

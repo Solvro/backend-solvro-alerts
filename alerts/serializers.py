@@ -6,7 +6,7 @@ from .models import Alert
 class AlertSerializer(serializers.ModelSerializer):
     class Meta:
         model = Alert
-        fields = [
+        fields = (
             "id",
             "title",
             "content",
@@ -17,4 +17,4 @@ class AlertSerializer(serializers.ModelSerializer):
             "is_dismissable",
             "start_at",
             "end_at",
-        ]
+        )

@@ -1,4 +1,6 @@
 import uuid
+from typing import ClassVar
+
 from django.db import models
 from django.utils.text import slugify
 
@@ -19,7 +21,7 @@ class Application(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ["name"]
+        ordering: ClassVar[list[str]] = ["name"]
 
     def __str__(self):
         return self.name

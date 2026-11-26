@@ -1,5 +1,6 @@
 from unittest.mock import patch
 
+from django.db import IntegrityError
 from django.test import TestCase
 from django.urls import reverse
 
@@ -35,7 +36,7 @@ class UserModelTests(TestCase):
     def test_email_is_unique_and_lowercased(self):
         u = User.objects.create_user(email="Foo@Example.com", password="x")
         self.assertEqual(u.email, "foo@example.com")
-        with self.assertRaises(Exception):
+        with self.assertRaises(IntegrityError):
             User.objects.create_user(email="foo@example.com", password="x")
 
 

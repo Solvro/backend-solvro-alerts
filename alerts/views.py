@@ -29,8 +29,8 @@ class AlertViewSet(viewsets.ReadOnlyModelViewSet):
     """Public, read-only endpoint exposing currently active alerts."""
 
     serializer_class = AlertSerializer
-    permission_classes = []
-    authentication_classes = []
+    permission_classes = ()
+    authentication_classes = ()
 
     def get_queryset(self):
         now = timezone.now()

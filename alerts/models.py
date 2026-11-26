@@ -1,4 +1,5 @@
 import uuid
+from typing import ClassVar
 
 import nh3
 from django.core.exceptions import ValidationError
@@ -98,15 +99,15 @@ class Alert(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ["-created_at"]
-        constraints = [
+        ordering: ClassVar[list[str]] = ["-created_at"]
+        constraints = (
             CheckConstraint(
                 condition=Q(end_at__isnull=True)
                 | Q(start_at__isnull=True)
                 | Q(end_at__gt=models.F("start_at")),
                 name="alert_end_after_start",
             ),
-        ]
+        )
 
     def __str__(self):
         return self.title or f"Alert {self.id}"
