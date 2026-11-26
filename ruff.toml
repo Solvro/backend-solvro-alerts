@@ -1,0 +1,3 @@
+[lint]
+# Keep the pre-0.17 default rule set.
+select = ["E4", "E7", "E9", "F"]
