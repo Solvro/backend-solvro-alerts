@@ -1,11 +1,11 @@
 Django==6.1.4
 django-cors-headers==4.9.0
-django-unfold==0.111.0
+django-unfold==0.113.0
 djangorestframework==3.18.3
 drf-spectacular==0.30.0
 gunicorn==27.0.1
 nh3==0.3.8
-psycopg[binary]==3.3.9
+psycopg[binary]==3.3.11
 python-dotenv==1.2.4
 requests==2.34.2
 whitenoise==6.12.0
